@@ -1,38 +1,73 @@
-ESP32 Temperature Logger – Week 2
+ESP32 Temperature Logger
+
+Project: ESP32 Temperature Logger
+Week: 2
+Author: Aachal Shelake
 
 Project Overview
 
-This project is an ESP32-based Temperature and Humidity Logger using a DHT22 sensor. It reads temperature and humidity data and stores the readings in the ESP32 flash memory using the LittleFS file system.
+The ESP32 Temperature Logger is an embedded systems project that measures temperature and humidity using a DHT22 sensor and stores the readings in flash memory.
 
-Components Used
+The project is developed and simulated using Wokwi.
 
-- ESP32 DevKit V4
+Hardware Components
+
+- ESP32 DevKit
 - DHT22 Temperature and Humidity Sensor
-- Wokwi Simulator
 
 Pin Connections
 
-DHT22 Sensor| ESP32
+DHT22| ESP32
 VCC| 3V3
 GND| GND
-SDA| GPIO 15
+DATA| GPIO 15
 
 Features
 
-- Reads temperature and humidity using the DHT22 sensor.
-- Collects sensor readings every 2 seconds.
-- Uses a Ring Buffer to store up to 15 readings.
-- Displays readings on the Serial Monitor.
-- Saves collected data in a file named "log.txt".
-- Uses LittleFS to store data in ESP32 flash memory.
-- Displays previously saved data when the ESP32 starts.
+1. Temperature and Humidity Monitoring: Reads sensor data every 2 seconds.
+2. Ring Buffer: Stores the latest 15 sensor readings in memory.
+3. Timestamp: Uses millis() and NTP time for recording timestamps.
+4. WiFi Connectivity: Connects ESP32 to WiFi.
+5. Flash Storage: Uses LittleFS to store readings.
+6. CSV Logging: Saves temperature and humidity records in a CSV file.
+7. Data Persistence: Previously saved records can be read after a software restart.
 
-Software and Libraries
+Technologies Used
 
-- Arduino C++
-- DHT Sensor Library
-- LittleFS File System
+- C++ / Arduino Framework
+- ESP32
+- DHT22 Sensor
+- WiFi
+- NTP
+- LittleFS
 - Wokwi Simulator
+
+Testing
+
+The project was tested in Wokwi.
+
+A software restart test confirmed that previously saved CSV readings could be retrieved after restarting the ESP32.
+
+Learning Outcomes
+
+- Understanding ESP32 GPIO interfacing.
+- Working with temperature and humidity sensors.
+- Implementing a circular ring buffer.
+- Using millis() for time tracking.
+- Understanding NTP time synchronization.
+- Working with flash memory and LittleFS.
+- Saving and retrieving data using CSV files.
+
+Output
+
+The Serial Monitor displays:
+
+- Temperature
+- Humidity
+- Millisecond timestamp
+- Date and time
+- Ring buffer records
+- Previously saved CSV data
 
 Project Files
 
@@ -43,38 +78,6 @@ Project Files
 
 Wokwi Simulation
 
-Click here to view the project.
-[https://wokwi.com/projects/483907963669649409]
+"Click here to view the ESP32 Temperature Logger project" (https://wokwi.com/projects/484124393486494721)
 
-Working Principle
-
-1. The ESP32 initializes the DHT22 sensor.
-2. The sensor reads temperature and humidity values.
-3. The readings are stored in a Ring Buffer.
-4. The Serial Monitor displays the collected readings.
-5. When the buffer becomes full, the readings are saved to "log.txt" using LittleFS.
-6. Previously saved data is displayed when the ESP32 restarts.
-
-Output
-
-Temperature and Humidity readings on Serial Monitor.
-Data stored in ESP32 Flash Memory.
-Saved readings displayed after restart.
-What I Learned
-
-- Interfacing the DHT22 sensor with ESP32.
-- Reading temperature and humidity data.
-- Understanding Ring Buffer implementation.
-- Using LittleFS for flash memory storage.
-- Working with files in an embedded system.
-- Creating and testing ESP32 projects using Wokwi.
-
-Simulation
-
-This project was developed and tested using the Wokwi ESP32 Simulator.
-
-Project: ESP32 Temperature Logger
-Week: 2
-
-Author
-Aachal Shelake
+Author: Aachal shelake
